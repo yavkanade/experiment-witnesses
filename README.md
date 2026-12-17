@@ -1,5 +1,9 @@
 # experiment-witnesses
 
+[**Play the interactive experiment**](https://yavkanade.github.io/experiment-witnesses/) · [Download the offline HTML](https://raw.githubusercontent.com/yavkanade/experiment-witnesses/main/docs/index.html)
+
+Pick a pair of shapes, then try all three. Change the task from guessing the hidden shape to ruling one out. The lab shows every possible clue, its probability and the best action. The expected scores are calculated directly from the probability tables. Practice rounds are random.
+
 **Can one observation be converted into another without knowing the hidden state?**
 
 Two instruments agree on every pair of possible states. With all three states in play, converting one instrument's output into the other's incurs an error of at least **1/6** in one direction and **1/4** in the other.
@@ -30,6 +34,8 @@ python -m unittest discover -s tests -v
 ~~~
 
 The exact checks in `examples/exact.py` and `examples/secants.py` use only the Python standard library. The first verifies all six pairwise conversions and matches the two global bounds. The second checks the [lines and parabolas example](#lines-and-parabolas) over fields of size 3 and 101.
+
+Open [docs/index.html](docs/index.html) locally in a browser to run the lab without installing Python. With Node.js installed, run `node tests/lab.cjs` to compare the lab with [the input matrices](examples/pairwise.json) and check the best actions and expected rewards for every shape set, task and pass reward.
 
 ## Use your own experiments
 

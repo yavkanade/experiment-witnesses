@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f6ef">
+<title>Which clue is worth more? · Experiment Witnesses</title>
+<meta name="description" content="Try two measuring instruments on the same hidden shapes. Change the decision, inspect each clue and see why the leading instrument changes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='16' cy='18' r='13' fill='%23047767'/%3E%3Cpath d='M30 10 47 42 13 42Z' fill='%23da643a'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192e30;--slate:#506363;--paper:#f7f6ef;--card:#fffefa;--rule:#d2d9d3;--p:#006e60;--q:#62439c;--soft:#e3f3ec;--faint:#ecede7;--sans:Inter,"Segoe UI",Arial,sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,a{font:inherit;accent-color:var(--ink);touch-action:manipulation}
+button{cursor:pointer;background:none;border:0;color:inherit;padding:0}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #176da3;outline-offset:4px}
+a{color:inherit;text-underline-offset:.2em}
+h1,h2,h3,p,figure{margin:0}
+svg{display:block;flex-shrink:0}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,92%);margin:auto}
+nav,nav>div,.inline,.logo,.tool,.choice,.choice button,.cardtop,.badge,.result,.foot,.controlhead,.switch,.metric,.caption,.setting,.diagram-head,.answer,.pophead{display:flex;align-items:center}
+nav,.foot,.controlhead,.cardtop,.caption,.diagram-head,.pophead{justify-content:space-between}
+nav{padding:19px 0;border-bottom:1px solid var(--rule);gap:15px}
+.logo{font-weight:700;letter-spacing:-.035em;gap:10px;font-size:17px}
+.logo svg{width:34px}
+nav>div{gap:22px}
+.tool{gap:7px;font-size:14px;font-weight:550;text-decoration:none}
+.tool:hover,.subtle:hover{text-decoration:underline;text-underline-offset:4px}
+.tool svg{width:16px;height:16px}
+.hero{margin:33px 0 27px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:32px}
+h1{font:normal clamp(40px,4.8vw,68px)/1.08 var(--serif);letter-spacing:-.052em}
+h1 em{font-weight:normal;color:var(--p)}
+.intro{margin-top:12px;max-width:755px;color:var(--slate);font-size:clamp(16px,1.45vw,18px);line-height:1.47}
+.primary{background:var(--ink);color:white;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:11px;font-size:15px;padding:12px 19px;min-height:46px;font-weight:600;white-space:nowrap}
+.primary:hover{background:#2c494b}
+.hero .primary{margin-bottom:4px}
+.controls{border-block:1px solid #bdcac1;padding:17px 0 18px;display:grid;grid-template-columns:1.04fr 1.04fr 1fr;gap:28px}
+fieldset{margin:0;min-width:0;padding:0;border:0}
+legend,.label{font:600 11px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.115em;color:var(--slate);padding:0}
+legend{margin-bottom:10px}
+.choice{background:#eaece5;padding:3px;border:1px solid #dbe0d9;border-radius:10px;gap:3px}
+.choice button{flex:1 0 auto;border-radius:7px;min-height:38px;justify-content:center;font-size:14px;font-weight:600;gap:5px;padding:0 9px}
+.choice button:hover{background:#fbfcf7}
+.choice button[aria-pressed=true]{background:var(--ink);color:#fff}
+#pool button{padding-inline:7px}
+#pool button[aria-pressed=true] .shape{color:#fff}
+.shape{width:15px;height:15px;vertical-align:middle;display:inline-block}
+.s0{color:#168273}.s1{color:#c8552a}.s2{color:#4a67b3}
+#pool .shape{width:15px;height:15px}
+.setting{flex-direction:column;align-items:stretch;justify-content:space-between}
+.controlhead output{font:600 15px var(--mono);color:var(--ink)}
+.range{display:flex;align-items:center;gap:12px;min-height:46px}
+.range span{font:13px var(--mono);color:var(--slate)}
+input[type=range]{width:100%;min-width:0;cursor:pointer;margin:0;height:26px}
+#exclude-rule p{line-height:1.4;color:var(--slate);font-size:14px;margin-top:8px}
+.result{gap:18px;margin:22px 0 18px;align-items:center;justify-content:space-between}
+#verdict{font-family:var(--serif);letter-spacing:-.024em;line-height:1.18;font-size:clamp(23px,2.45vw,32px)}
+#verdict b{font-weight:normal;color:var(--winner,var(--ink))}
+#explain{font-size:14px;color:var(--slate);margin-top:6px;max-width:760px}
+.pair-jump{color:var(--p);font-size:14px;font-weight:650;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.pair-jump:hover{text-decoration:underline;text-underline-offset:4px}
+.small-totals{display:none}.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.board{display:flex;flex-direction:column;--accent:var(--p);--tint:#e6f4ee;position:relative;overflow:hidden;border-radius:15px;background:var(--card);border:1px solid #cdd6ce;box-shadow:0 2px 3px #193e2e05}
+#Q{--accent:var(--q);--tint:#f0ebfa}
+.board.best{border-color:var(--accent)}
+.board.best:before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:var(--accent)}
+.pad{padding:21px 24px 16px}
+.badge{gap:10px}
+.badge>span{width:31px;height:31px;display:grid;place-items:center;background:var(--tint);color:var(--accent);border-radius:50%;font:italic 21px var(--serif)}
+h2{font:normal 29px/1.1 var(--serif);letter-spacing:-.03em}
+.metric{gap:10px;flex-direction:row-reverse;color:var(--accent)}
+.score{font:normal 38px/1 var(--serif);letter-spacing:-.042em;font-variant-numeric:tabular-nums}
+.fraction{font:13px var(--mono);color:var(--slate)}
+.meter{height:5px;border-radius:4px;background:var(--faint);overflow:hidden;margin:14px 0 11px}
+.meter span{display:block;width:0;height:100%;border-radius:4px;background:var(--accent);transition:width .32s}
+.note{color:var(--slate);font-size:14px;line-height:1.42}
+.diagram-head{margin:18px 0 8px;gap:5px}
+.diagram-head span{font-size:11px}
+.diagram{display:grid;grid-template-columns:28% 29% 43%;align-items:stretch;height:166px;position:relative}
+.nodes{display:flex;flex-direction:column;justify-content:space-around;min-width:0}
+.state,.signal{display:flex;gap:8px;align-items:center;font-size:13px;white-space:nowrap}
+.state{font-weight:550}
+.state .shape{width:18px;height:18px}
+.state.off{opacity:.31}
+.signal{border:1px solid var(--rule);border-radius:7px;background:white;padding:0 10px;height:36px;justify-content:space-between;gap:5px;text-align:left}
+.signal span{display:flex;align-items:center;gap:6px;font-weight:550}
+.signal small{font:12px var(--mono);color:var(--slate)}
+.signal:hover,.signal[aria-pressed=true]{background:var(--tint);border-color:var(--accent)}
+.signal[aria-pressed=true]{box-shadow:inset 0 0 0 .5px var(--accent)}
+.signal:disabled{background:#f3f4f0;border-color:transparent;color:#84908a}
+.signal:disabled svg{opacity:.4}
+.wires{width:100%;height:100%;overflow:visible}
+.wires path{fill:none;stroke-width:1.55;stroke:#cdd8d3;vector-effect:non-scaling-stroke}
+.wires .strong{stroke:var(--accent);stroke-width:2.6}
+.answer{flex:1;min-height:86px;align-items:flex-start;flex-direction:column;justify-content:center;gap:4px;background:var(--tint);padding:14px 24px 15px;border-top:1px solid #142f2910;font-size:14px}
+.answer strong{color:var(--accent);font-size:15px}
+.answer p{line-height:1.42;max-width:52ch}
+.caption{padding:13px 0 20px;gap:10px;color:var(--slate);font-size:13px;flex-wrap:wrap}
+.caption span{display:flex;align-items:center;gap:7px}
+details{border-top:1px solid var(--rule);padding:17px 0}
+summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;gap:10px;font-size:17px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:23px/1 var(--mono)}
+details[open] summary:after{content:"−"}
+.details-body{padding:16px 0 7px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.details-body p{font-size:15px;max-width:70ch;margin:5px 0 11px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;font-size:14px;width:100%}
+th,td{padding:8px 5px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600}
+tfoot{font-weight:650}
+.math{font-family:var(--mono);font-size:13px}
+.foot{border-top:1px solid var(--rule);padding:22px 0 32px;color:var(--slate);gap:16px;font-size:13px;align-items:start}
+.foot p{max-width:77ch}
+.foot a{font-weight:550}
+dialog{border:1px solid var(--rule);background:var(--card);border-radius:18px;box-shadow:0 18px 80px #12262240;padding:25px;color:var(--ink);width:min(460px,94vw);max-height:92dvh}
+dialog::backdrop{background:#192e3088}
+dialog .primary{width:100%;margin-top:15px}
+.close{display:grid;place-items:center;width:35px;height:35px;background:var(--faint);border-radius:50%;font-size:25px;line-height:1}
+#clue{display:flex;gap:12px;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:12px;font:26px var(--serif);padding:22px 6px;margin:19px 0 14px;background:var(--paper)}
+#clue .shape{width:28px;height:28px}
+#moves{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0 12px}
+#moves button,.switch button{min-height:45px;border:1px solid #b9c5bd;background:white;border-radius:8px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:550}
+#moves button:hover:enabled,.switch button:hover{background:var(--soft)}
+#moves button.picked,.switch button[aria-pressed=true]{background:var(--ink);color:white}
+.switch{margin-top:16px;gap:8px}
+.switch button{flex:1}
+#moves button.picked svg{color:white}
+#feedback{font-size:15px;line-height:1.55}
+#feedback strong{display:block}
+#practice h2{font-size:27px}
+@media(max-width:970px){.controls{gap:12px}.choice button{font-size:13px;padding:0 6px}.pad{padding:18px 16px 14px}.answer{padding:14px 16px;min-height:104px}.diagram{grid-template-columns:27% 24% 49%}.hero{column-gap:16px}.score{font-size:33px}.badge h2{font-size:25px}.signal{padding:0 7px}.state,.signal{font-size:12px}.boards{gap:12px}.result{gap:9px}.state{gap:5px}}
+@media(max-width:800px){.controls{grid-template-columns:1fr 1fr;gap:12px 18px}.setting{grid-column:1/-1;display:grid;grid-template-columns:135px 1fr;align-items:center;gap:15px}.range{min-height:32px}.controlhead output{margin-left:8px}.setting#exclude-rule p{margin:0}.diagram{grid-template-columns:24% 27% 49%}.state .shape{width:20px;height:20px}.state span{display:none}.state{justify-content:center}.metric{gap:5px}.fraction{font-size:11px}.intro{font-size:16px}.answer{min-height:122px}.boards{gap:12px}.caption{font-size:12px}.score{font-size:30px}.hero{margin:23px 0}.pad{padding:17px 13px 13px}.badge{gap:6px}.signal{padding:0 6px}.signal span{gap:4px}.signal .shape{width:12px;height:12px}.note{min-height:40px}.answer p{font-size:13px}.details-body{gap:17px}.setting .label{white-space:nowrap}}
+@media(max-width:680px){.small-totals{display:flex;gap:16px;margin:8px 0 2px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}.small-totals span:first-child{color:var(--p)}.small-totals span:last-child{color:var(--q)}.wrap{width:min(92%,535px)}nav{padding:13px 0}.logo{font-size:15px;gap:7px}.logo svg{width:26px}nav>div{gap:14px}.tool{font-size:13px}.hero{margin:19px 0;display:block}.hero .primary{margin:14px 0 0;padding:8px 14px;min-height:39px;font-size:14px}.hero .intro{font-size:15px;margin-top:9px}.controls{grid-template-columns:1fr;gap:12px;padding:13px 0}.choice button{font-size:14px}legend{margin-bottom:5px}.setting{grid-template-columns:134px 1fr;gap:12px}.result{align-items:flex-start;flex-direction:column;margin:17px 0 13px}#verdict{font-size:25px}#explain{font-size:14px}.boards,.details-body{grid-template-columns:1fr}.boards{gap:16px}.note{min-height:0}.pad{padding:16px}.answer{padding:13px 16px;min-height:0}.answer p{font-size:14px}.diagram{grid-template-columns:28% 22% 50%;height:179px}.state span{display:inline}.state{justify-content:flex-start}.signal{height:39px}.state .shape{width:15px;height:15px}.badge h2{font-size:26px}.signal .shape{width:14px;height:14px}.signal{padding:0 8px}.signal,.state{font-size:13px}.score{font-size:34px}.fraction{font-size:13px}.metric{gap:8px}.caption{gap:6px}.foot{flex-direction:column;gap:9px}.result .pair-jump{font-size:14px}summary{font-size:16px}details{padding:14px 0}.diagram-head{margin-top:13px}#exclude-rule p{font-size:13px}.controlhead .label{letter-spacing:.06em}.range{gap:7px}}
+@media(max-width:385px){nav .source-text{display:none}nav>div{gap:10px}.state span{display:none}.state{justify-content:center}.diagram{grid-template-columns:13% 32% 55%}.hero h1{font-size:36px}.setting{gap:9px;grid-template-columns:124px 1fr}.score{font-size:29px}.badge h2{font-size:23px}.range{gap:4px}.metric{gap:4px}.fraction{font-size:11px}#moves button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{nav>div,.hero button,.pair-jump,.caption,dialog{display:none!important}.wrap{width:100%}.boards{grid-template-columns:1fr 1fr}.board,details{break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Experiment tools">
+<div class="logo"><svg viewBox="0 0 46 36" aria-hidden="true"><circle cx="12" cy="13" r="11" fill="#168273"/><rect x="24" y="6" width="20" height="20" rx="2" fill="#4a67b3"/><path d="M22 8 37 35H7Z" fill="#d75f30"/></svg>Experiment Witnesses</div>
+<div><button class="tool" id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v7h7M3 10a9 9 0 1 1 1 7"/></svg>Reset</button><a class="tool" aria-label="Source code on GitHub" href="https://github.com/yavkanade/experiment-witnesses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 2l-4 20"/></svg><span class="source-text">Source</span></a></div>
+</nav>
+<main>
+<div class="hero">
+<div><h1>Which clue is worth <em>more?</em></h1><p class="intro">One of the selected shapes is drawn at random, with equal odds. One instrument sometimes tells you exactly what it is. The other always tells you what it isn’t. Which would you choose?</p></div>
+<button class="primary" id="play"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M4 2v16l14-8z"/></svg>Play a round</button>
+</div>
+<section class="controls" aria-label="Experiment settings">
+<fieldset><legend>Possible shapes</legend><div class="choice" id="pool"></div></fieldset>
+<fieldset><legend>Your task</legend><div class="choice" id="tasks"><button data-task="guess" aria-pressed="true">Guess or pass</button><button data-task="exclude" aria-pressed="false">Rule one out</button></div></fieldset>
+<div id="pay" class="setting"><div class="controlhead"><label class="label" for="reward">Pass reward</label><output for="reward" id="amount">0.50</output></div><div class="range"><span>0</span><input type="range" id="reward" min="0" max="100" step="1" value="50"><span>1</span></div></div>
+<div id="exclude-rule" class="setting" hidden><div class="label">Scoring rule</div><p>Choose one of the possible shapes. Earn 1 point if it isn’t the hidden shape.</p></div>
+</section>
+<section class="result"><div aria-live="polite" aria-atomic="true"><h2 id="verdict"></h2><div class="small-totals"><span id="sumP"></span><span id="sumQ"></span></div><p id="explain"></p></div><button class="pair-jump" id="contrast"></button></section>
+<div class="boards"><section class="board" id="P" aria-label="Instrument P, Reveal"></section><section class="board" id="Q" aria-label="Instrument Q, Exclude"></section></div>
+<div class="caption"><span>Choose a clue to trace the shapes that could produce it.</span><span>100% means an average reward of 1 point per round.</span></div>
+<details id="arithmetic"><summary>How are the scores calculated?</summary>
+<p id="rule" class="note" style="margin-top:13px"></p>
+<div class="details-body" id="tables"></div></details>
+<details id="reason"><summary>Why does every pair tie?</summary>
+<div class="details-body">
+<div><h3>When two shapes are possible</h3><p>Suppose only the circle and triangle are possible. Reveal either names the hidden shape or gives no clue. Exclude rules out the other possible shape half the time. The rest of the time it rules out the square, which you already knew was impossible.</p><p>You can translate one clue into the other in either direction. For example, “circle” becomes “no triangle” and “no clue” becomes “no square.” The translation depends on which pair you picked.</p></div>
+<div><h3>When all three are possible</h3><p>A single translation that worked for all three shapes would let one instrument match the other on every task. Try switching tasks at the default settings. Each instrument wins one of them.</p><p>Measured in worst-case total variation, the smallest simulation errors are <b>1/6 from P to Q</b> and <b>1/4 from Q to P</b>. The two games give lower bounds. <a href="https://github.com/yavkanade/experiment-witnesses/blob/main/examples/exact.py">Explicit randomized converters</a> attain both bounds.</p></div>
+</div></details>
+<noscript>This experiment needs JavaScript. The source repository includes the probability tables and exact calculations.</noscript>
+</main>
+<footer class="foot"><p>The instruments come from <a href="https://arxiv.org/abs/1401.3146">Bertschinger and Rauh, Example 18</a>, with the outputs reordered. AI was heavily used in the development of this software.</p><a href="https://github.com/yavkanade/experiment-witnesses/blob/main/docs/index.html">View the lab code ↗</a></footer>
+</div>
+<dialog id="practice" aria-labelledby="round-title">
+<div class="pophead"><h2 id="round-title">Play a round</h2><button class="close" id="close" aria-label="Close practice">×</button></div>
+<div class="switch" role="group" aria-label="Choose an instrument"><button data-instrument="P">P · Reveal</button><button data-instrument="Q">Q · Exclude</button></div>
+<div id="clue" aria-live="polite"></div><p id="prompt" class="note"></p><div id="moves"></div><div id="feedback" aria-live="polite"></div><button class="primary" id="again" hidden>Next round</button>
+</dialog>
+<script id="model">
+const channels={P:[[1,0,0,1],[0,1,0,1],[0,0,1,1]],Q:[[0,1,1],[1,0,1],[1,1,0]]}
+function payoff(task,reward,truth,action){
+  if(action===3)return reward
+  return 100*Number(task==="guess"?truth===action:truth!==action)
+}
+function evaluateGame(key,pool,task,reward){
+  const actions=task==="guess"?[...pool,3]:pool
+  const cells=channels[key][0].map((_,signal)=>{
+    const possible=pool.filter(i=>channels[key][i][signal])
+    const rewards=actions.map(a=>possible.reduce((t,i)=>t+payoff(task,reward,i,a),0))
+    const best=Math.max(...rewards)
+    return {signal,possible,best,actions:possible.length?actions.filter((a,j)=>rewards[j]===best):[]}
+  })
+  return {cells,den:2*pool.length,num:cells.reduce((t,c)=>t+c.best,0)}
+}
+function fraction(n,d){
+  let a=n,b=d
+  while(b)[a,b]=[b,a%b]
+  return d===a?String(n/a):n/a+"/"+d/a
+}
+</script>
+<script>
+const el=id=>document.getElementById(id)
+const names=["circle","triangle","square"],titles={P:"Reveal",Q:"Exclude"}
+const art=['<circle cx="10" cy="10" r="9"/>','<path d="M10 1 20 19H0Z"/>','<rect x="1" y="1" width="18" height="18" rx="2"/>']
+const icon=i=>'<svg class="shape s'+i+'" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">'+art[i]+'</svg>'
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1)
+const pct=x=>Number(x.toFixed(2))+"%"
+const pressed=(button,on)=>button.setAttribute("aria-pressed",String(on))
+const pools=[[0,1,2],[0,1],[0,2],[1,2]]
+let active=0,task="guess",reward=50,selected={P:3,Q:0},round,device="P"
+function clue(key,j,withIcon=false){
+  if(j===3)return "No clue"
+  return (withIcon?icon(j):"")+(key==="P"?cap(names[j]):"No "+names[j])
+}
+function actionText(c){
+  const a=c.actions
+  if(!a.length)return "Impossible"
+  const guess=a.filter(x=>x!==3)
+  const choice=guess.length===pools[active].length?(active?"either shape":"any shape"):guess.map(x=>"the "+names[x]).join(" or ")
+  if(task==="exclude")return "Rule out "+choice
+  if(!guess.length)return "Pass"
+  if(a.includes(3)&&guess.length===2&&active===0)return "Guess either remaining shape or pass"
+  return "Guess "+choice+(a.includes(3)?" or pass":"")
+}
+function explainCell(c){
+  const list=c.possible.map(x=>names[x])
+  if(!list.length)return "This clue cannot occur with these shapes."
+  if(list.length===1)return "Only the "+list[0]+" can produce this clue."
+  if(list.length===3)return "Each shape still has probability 1/3."
+  return "The "+list[0]+" and "+list[1]+" are equally likely."
+}
+function setSelection(key,j){
+  selected[key]=j
+  draw(key,evaluateGame(key,pools[active],task,reward))
+}
+function buildBoard(key){
+  const box=el(key),size=channels[key][0].length
+  const desc=key==="P"?"Reveals the true shape half the time. Otherwise it stays silent.":"Always rules out one of the two wrong shapes, chosen at random."
+  box.innerHTML='<div class="pad"><div class="cardtop"><div class="badge"><span>'+key+'</span><h2>'+titles[key]+'</h2></div><div class="metric"><span class="score"></span><span class="fraction"></span></div></div><div class="meter"><span></span></div><p class="note">'+desc+'</p><div class="diagram-head"><span class="label">Hidden shape</span><span class="label">Clue &amp; chance</span></div><div class="diagram"><div class="nodes inputs"></div><svg class="wires" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="nodes outputs" role="group" aria-label="Inspect a '+titles[key]+' clue"></div></div></div><div class="answer" aria-live="polite"></div>'
+  box.querySelector(".inputs").innerHTML=names.map((s,i)=>'<div class="state" title="'+s+'">'+icon(i)+'<span>'+cap(s)+'</span></div>').join("")
+  for(let j=0;j<size;j++){
+    const btn=document.createElement("button")
+    btn.className="signal"
+    btn.innerHTML='<span>'+clue(key,j,true)+'</span><small></small>'
+    btn.onclick=()=>setSelection(key,j)
+    box.querySelector(".outputs").append(btn)
+  }
+}
+function draw(key,r){
+  const box=el(key),pool=pools[active],n=r.cells.length
+  if(!r.cells[selected[key]].possible.length)selected[key]=r.cells.find(c=>c.possible.length).signal
+  const s=selected[key],cell=r.cells[s]
+  box.querySelector(".score").textContent=pct(r.num/r.den)
+  box.querySelector(".metric").setAttribute("aria-label","Best expected reward "+fraction(r.num,100*r.den)+" of a point")
+  box.querySelector(".fraction").textContent=fraction(r.num,100*r.den)
+  box.querySelector(".meter span").style.width=r.num/r.den+"%"
+  box.querySelectorAll(".state").forEach((node,i)=>node.classList.toggle("off",!cell.possible.includes(i)))
+  box.querySelectorAll(".signal").forEach((btn,j)=>{
+    const count=r.cells[j].possible.length
+    btn.disabled=!count
+    pressed(btn,j===s)
+    btn.querySelector("small").textContent=fraction(count,r.den)
+    btn.setAttribute("aria-label",clue(key,j)+", probability "+fraction(count,r.den))
+  })
+  const lines=[]
+  for(const c of r.cells)for(const i of c.possible){
+    const y=100*(i+.5)/3,z=100*(c.signal+.5)/n
+    lines.push([c.signal===s,'<path class="'+(c.signal===s?"strong":"")+'" d="M0 '+y+' C42 '+y+' 58 '+z+' 100 '+z+'"/>'])
+  }
+  box.querySelector(".wires").innerHTML=lines.sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join("")
+  box.querySelector(".answer").innerHTML="<strong>"+actionText(cell)+"</strong><p>"+explainCell(cell)+" Best average reward is "+fraction(cell.best,100*cell.possible.length)+".</p>"
+}
+function table(key,r){
+  const rows=r.cells.filter(c=>c.possible.length).map(c=>'<tr><td>'+clue(key,c.signal)+'</td><td>'+fraction(c.possible.length,r.den)+'</td><td>'+fraction(c.best,100*c.possible.length)+'</td><td>'+fraction(c.best,100*r.den)+'</td></tr>').join("")
+  return '<div><h3>'+titles[key]+'</h3><table><thead><tr><th>Clue</th><th>Chance</th><th>Best score</th><th>Product</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><th colspan="3">Expected reward</th><td>'+fraction(r.num,100*r.den)+'</td></tr></tfoot></table></div>'
+}
+function update(){
+  const pool=pools[active]
+  el("pool").querySelectorAll("button").forEach((b,i)=>pressed(b,i===active))
+  el("tasks").querySelectorAll("button").forEach(b=>pressed(b,b.dataset.task===task))
+  el("pay").hidden=task!=="guess"
+  el("exclude-rule").hidden=task==="guess"
+  el("reward").value=reward
+  el("amount").textContent=(reward/100).toFixed(2)
+  el("reward").setAttribute("aria-valuetext",(reward/100).toFixed(2)+" points")
+  const p=evaluateGame("P",pool,task,reward),q=evaluateGame("Q",pool,task,reward)
+  el("sumP").textContent="Reveal "+pct(p.num/p.den)
+  el("sumQ").textContent="Exclude "+pct(q.num/q.den)
+  const diff=p.num-q.num,win=diff>0?"P":"Q"
+  for(const key of ["P","Q"]){
+    el(key).classList.toggle("best",!!diff&&key===win)
+    draw(key,key==="P"?p:q)
+  }
+  el("verdict").style.setProperty("--winner",win==="P"?"var(--p)":"var(--q)")
+  el("verdict").innerHTML=diff?"<b>"+titles[win]+"</b> leads by "+fraction(Math.abs(diff),100*p.den)+" of a point.":"Both clues are worth the same."
+  const guessInfo=reward===100?"Passing always guarantees the full point.":reward===50?"A correct guess earns 1 point. With two shapes left, guessing and passing both earn half a point on average.":reward<50?"When two shapes remain, guessing earns half a point on average. A pass is worth less.":"A pass beats guessing between two shapes. A certain answer is still worth more."
+  el("explain").textContent=active?"Each instrument identifies the shape half the time. Otherwise both shapes remain equally likely.":task==="exclude"?"Exclude always gives a safe answer. When Reveal stays silent, you have a 2 in 3 chance of ruling out a wrong shape.":guessInfo
+  el("contrast").textContent=active?"Bring back all three →":task==="guess"?"Try ruling one out →":"Try guessing instead →"
+  el("rule").textContent="Each possible shape is equally likely. Each of its two paths has probability 1/2. "+(task==="guess"?"A correct guess earns 1, an incorrect guess earns 0 and a pass earns "+(reward/100).toFixed(2)+".":"You must rule out a shape from the active set. A correct exclusion earns 1, a mistake earns 0.")+" For each clue, take the best average score among the allowed actions. Multiply by the chance of that clue, then add the products."
+  el("tables").innerHTML=table("P",p)+table("Q",q)
+}
+pools.forEach((a,i)=>{
+  const b=document.createElement("button")
+  b.innerHTML=i?a.map(icon).join(""):"All three"
+  b.setAttribute("aria-label",i?a.map(j=>names[j]).join(" and "):"All three")
+  b.onclick=()=>{active=i;update()}
+  el("pool").append(b)
+})
+for(const b of el("tasks").querySelectorAll("button"))b.onclick=()=>{task=b.dataset.task;update()}
+el("reward").oninput=e=>{reward=Number(e.target.value);update()}
+el("contrast").onclick=()=>{if(active)active=0;else task=task==="guess"?"exclude":"guess";update()}
+el("reset").onclick=()=>{active=0;task="guess";reward=50;device="P";selected={P:3,Q:0};for(const d of document.querySelectorAll("details"))d.open=false;update()}
+const pick=items=>items[Math.floor(Math.random()*items.length)]
+function deal(){
+  const pool=pools[active],truth=pick(pool),signal=pick(channels[device][truth].flatMap((w,i)=>w?[i]:[]))
+  round={truth,signal,done:false}
+  for(const b of el("practice").querySelectorAll("[data-instrument]"))pressed(b,b.dataset.instrument===device)
+  el("clue").innerHTML=clue(device,signal,true)
+  el("prompt").textContent=task==="guess"?"Which shape is hidden? A correct guess earns 1 point. You can also pass for "+(reward/100).toFixed(2)+".":"Pick one possible shape that you think is absent. A correct exclusion earns 1 point."
+  el("feedback").textContent=""
+  el("again").hidden=true
+  el("moves").replaceChildren()
+  for(const a of task==="guess"?[...pool,3]:pool){
+    const btn=document.createElement("button")
+    btn.innerHTML=a===3?"Pass":icon(a)+cap(names[a])
+    btn.onclick=()=>answer(a,btn)
+    el("moves").append(btn)
+  }
+}
+function answer(a,btn){
+  if(round.done)return
+  round.done=true
+  btn.classList.add("picked")
+  for(const b of el("moves").children)b.disabled=true
+  const score=payoff(task,reward,round.truth,a)/100
+  const c=evaluateGame(device,pools[active],task,reward).cells[round.signal]
+  el("feedback").innerHTML="<strong>It was the "+names[round.truth]+". You earned "+score+" "+(score===1?"point":"points")+".</strong>"+explainCell(c)+" "+(c.actions.includes(a)?"Your move was optimal for this clue.":"A better strategy would be to "+actionText(c).toLowerCase()+".")
+  el("again").hidden=false
+  el("again").focus()
+}
+el("play").onclick=()=>{deal();el("practice").showModal()}
+el("close").onclick=()=>el("practice").close()
+el("again").onclick=()=>{deal();el("moves").firstElementChild.focus()}
+for(const b of el("practice").querySelectorAll("[data-instrument]"))b.onclick=()=>{if(device!==b.dataset.instrument){device=b.dataset.instrument;deal()}}
+buildBoard("P")
+buildBoard("Q")
+update()
+</script>
+</body>
+</html>
