@@ -17,6 +17,10 @@ Give the tool two finite statistical experiments. It returns a randomized conver
 
 [Worked notebook](examples/walkthrough.ipynb) · [Exact fraction check](examples/exact.py) · [Input matrices](examples/pairwise.json) · [52,025,100 pairs](#lines-and-parabolas)
 
+## Can the same scores hide different information?
+
+In [two three-toss experiments](examples/three_tosses/), every one of 128 strategies keeps its score at equal odds. In one experiment, 12 strategies can each simulate all 128. In the other, none can. This working example includes a standard-library check and inputs for the solver.
+
 ## Run it
 
 Use Python 3.11 or later. The examples run locally.
@@ -126,6 +130,8 @@ For each successful pair, translating the uniform input slope gives a uniform ou
 - [The exact check](examples/secants.py) enumerates all 10,201 monic quadratic differences and verifies that 5,050 have two distinct roots. Each coordinate occurs in 100 of these pairs.
 - It checks the translation for all 5,151 unordered pairs of first coordinates, including repetitions. Each unequal pair covers `101²` pairs of points and each equal pair covers `C(101, 2)`. This accounts for all 52,025,100 pairs without running a separate optimization for each.
 - [The numerical example](examples/curves.py) solves both global directions and all 36 pairs at `q = 3`. The tests also construct both full conversion matrices at `q = 3, 5, 7` and check every row against the formula.
+
+For a machine-checked proof and a comparison of fields with rings, see [Lines and parabolas](https://github.com/yavkanade/lines-and-parabolas).
 
 These examples demonstrate how to verify a comparison. They make no claim of novelty or priority.
 
